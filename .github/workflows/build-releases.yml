@@ -9,6 +9,14 @@ on:
       - 'README.md'
       - 'PLATAFORMAS.md'
       - 'tools/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'patches/**'
+      - 'server/**'
+      - 'shared/**'
+      - 'vite.config.ts'
+      - 'tsconfig*.json'
+      - 'template.json'
       - '.github/workflows/build-releases.yml'
   workflow_dispatch:
 
