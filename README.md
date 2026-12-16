@@ -25,7 +25,7 @@ Repositorio de respaldo: https://github.com/dcg0/DCTUNER
 
 ## Importante sobre hardware
 
-La web funciona como interfaz y analizador de archivos reales. Los navegadores no acceden directamente al puerto USB: el servicio Flask local incluido en `dcg0/DCtuneRstudio` abre la ECU y sirve el panel en Debian 12. La operación offline no necesita internet; el modo online permite consultar la configuración, pero no tiene acceso al USB local ni muestra telemetría inventada.
+La web funciona como interfaz y analizador de archivos reales. Los navegadores no acceden directamente al puerto USB: el servicio Flask local incluido en `dcg0/DCTUNER` abre la ECU y sirve el panel en Debian 12. La operación offline no necesita internet; el modo online permite consultar la configuración, pero no tiene acceso al USB local ni muestra telemetría inventada.
 
 ### Indicador de conexión
 
@@ -36,6 +36,8 @@ La cabecera y el panel lateral muestran en tiempo real uno de tres estados: **EC
 El chat integrado se llama **Lucy** y usa `client/public/lucy.jpg` como avatar local, sin depender de internet. Su base de conocimiento cubre instalación Debian 12, puertos USB/TTY, permisos `dialout`, baudrate 8N1, protocolos Speeduino y MegaSquirt, archivos INI/MSQ/BIN, RPM, VSS, AFR, MAP, CLT, voltaje, tablas VE/Spark, CSV/LOG, VE Analyze, respaldos, DTC, actuadores, errores del servicio y seguridad de pruebas. Las respuestas son informativas y no habilitan por sí solas escritura peligrosa en la ECU.
 
 El puente local admite `/dev/ttyUSB*`, `/dev/ttyACM*` y puertos `COM*`; Speeduino usa su perfil binario y MegaSquirt conserva el transporte genérico hasta seleccionar la variante exacta de firmware.
+
+**Seguridad de red:** el puente local escucha en `0.0.0.0` para permitir el acceso desde la LAN y no incluye autenticación. Úsalo únicamente en una red local de confianza; no lo expongas a internet ni a redes públicas.
 
 ## Matriz de protocolos
 
@@ -136,8 +138,6 @@ El paquete no incluye un binario Python nativo: usa el intérprete instalado en 
 
 ## Versión web
 
-La interfaz web se publica automáticamente con GitHub Pages después de activar Pages con **GitHub Actions** en la configuración del repositorio. El enlace esperado es:
+El frontend de Vite se ejecuta localmente desde este repositorio con `pnpm dev`. Este repositorio no tiene una versión pública activa en GitHub Pages. La landing pública de descargas oficiales es otro sitio: [DC Tuner Studio, descargas oficiales](https://dcg0.github.io/DC-tuner-studio-site/).
 
-[DC TUNER STUDIO Web](https://dcg0.github.io/DC-TUNER-STUDIO/)
-
-Esta versión web sirve para consultar la interfaz, guías y análisis local de archivos. Para leer una ECU por USB/serie se debe ejecutar el puente local en Windows, Linux o Raspberry Pi; un navegador alojado en internet no puede acceder directamente al puerto USB de tu computadora.
+La interfaz local sirve para consultar guías y analizar archivos. Para leer una ECU por USB/serie se debe ejecutar el puente local en Windows, Linux o Raspberry Pi; un navegador alojado en internet no puede acceder directamente al puerto USB de tu computadora.

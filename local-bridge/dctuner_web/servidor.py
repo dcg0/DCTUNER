@@ -318,12 +318,16 @@ def parse_speeduino_realtime(payload: bytes) -> Telemetry | None:
 store = TelemetryStore()
 transport = ECUTransport(store)
 app = Flask(__name__, static_folder=str(BASE_DIR), static_url_path="")
+app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
 
 
 @app.after_request
 def no_cache(response: Response) -> Response:
     response.headers["Cache-Control"] = "no-store"
     response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     return response
 
 

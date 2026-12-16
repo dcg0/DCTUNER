@@ -63,6 +63,17 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("latest", response.get_json())
 
+    def test_security_response_headers(self):
+        response = self.client.get("/api/health")
+        self.assertEqual(response.headers["X-Frame-Options"], "DENY")
+        self.assertEqual(response.headers["Referrer-Policy"], "no-referrer")
+        self.assertEqual(response.headers["Permissions-Policy"], "camera=(), microphone=(), geolocation=()")
+        self.assertEqual(response.headers["X-Content-Type-Options"], "nosniff")
+
+    def test_request_body_size_is_limited(self):
+        response = self.client.post("/api/command", json={"command": "x" * (64 * 1024)})
+        self.assertEqual(response.status_code, 413)
+
     def test_connection_rejects_invalid_baud(self):
         response = self.client.post("/api/connection", json={"baud": 12345})
         self.assertEqual(response.status_code, 400)
