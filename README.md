@@ -141,3 +141,4 @@ El paquete no incluye un binario Python nativo: usa el intérprete instalado en 
 El frontend de Vite se ejecuta localmente desde este repositorio con `pnpm dev`. Este repositorio no tiene una versión pública activa en GitHub Pages. La landing pública de descargas oficiales es otro sitio: [DC Tuner Studio, descargas oficiales](https://dcg0.github.io/DC-tuner-studio-site/).
 
 La interfaz local sirve para consultar guías y analizar archivos. Para leer una ECU por USB/serie se debe ejecutar el puente local en Windows, Linux o Raspberry Pi; un navegador alojado en internet no puede acceder directamente al puerto USB de tu computadora.
+> **Nota:** el `.gitignore` de este repositorio sigue el estándar universal de DC-LAB, adaptado a este proyecto conservando sus reglas específicas.
